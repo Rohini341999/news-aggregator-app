@@ -1,32 +1,69 @@
-# Webpack Frontend Starterkit
+# News Aggregator App
 
-[![Greenkeeper badge](https://badges.greenkeeper.io/wbkd/webpack-starter.svg)](https://greenkeeper.io/)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E)
+![Webpack](https://img.shields.io/badge/Webpack-4-8DD6F9)
+![Sass](https://img.shields.io/badge/Sass-styling-CC6699)
 
-A lightweight foundation for your next webpack based frontend project.
+A news headline aggregator that fetches top stories from the **NewsAPI** and renders them
+as a responsive article list. Built on a lightweight Webpack starter with Babel and Sass.
 
+---
 
-### Installation
+## Features
 
-```
+- Fetches top headlines from NewsAPI.
+- Renders image, title, description, and author per article.
+- Empty-state message when no articles match.
+- Webpack dev server with hot reload.
+- Modular SCSS and a production build pipeline.
+
+## Tech stack
+
+- JavaScript (ES6), Babel
+- Webpack 4 + dev server
+- Sass
+- NewsAPI
+
+## Run it
+
+```bash
 npm install
+npm start          # dev server
+npm run build      # production build
 ```
 
-### Start Dev Server
+The API key and URL are defined at the top of `src/scripts/index.js`:
 
-```
-npm start
-```
-
-### Build Prod Version
-
-```
-npm run build
+```js
+let url = "https://newsapi.org/v2/top-headlines?country=us&apiKey=...";
 ```
 
-### Features:
+**Replace this key with your own** and keep it out of version control. The committed key
+should be treated as compromised and revoked in the NewsAPI dashboard.
 
-* ES6 Support via [babel](https://babeljs.io/) (v7)
-* SASS Support via [sass-loader](https://github.com/jtangelder/sass-loader)
-* Linting via [eslint-loader](https://github.com/MoOx/eslint-loader)
+## Project structure
 
-When you run `npm run build` we use the [mini-css-extract-plugin](https://github.com/webpack-contrib/mini-css-extract-plugin) to move the css to a separate file. The css file gets included in the head of the `index.html`.
+```
+.
+├── src/
+│   ├── index.html
+│   ├── scripts/index.js
+│   └── styles/
+├── webpack/
+│   ├── webpack.common.js
+│   ├── webpack.config.dev.js
+│   └── webpack.config.prod.js
+└── package.json
+```
+
+## Notes
+
+- Based on the `wbkd/webpack-starter` template (MIT).
+- NewsAPI's free tier does not allow browser requests from production domains; use a
+  small proxy or a server-side key for a deployed demo.
+
+## Author
+
+**Rohini Koli**
+
+- GitHub: [@Rohini341999](https://github.com/Rohini341999)
