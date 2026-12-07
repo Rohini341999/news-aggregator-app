@@ -1,5 +1,8 @@
-//this is the url declared.
-let url = "https://newsapi.org/v2/top-headlines?country=us&apiKey=6fca41f1ee4846f9bac8555d7b53dcae";
+// The API key is injected at build time from the NEWS_API_KEY environment variable.
+const NEWS_API_KEY = process.env.NEWS_API_KEY;
+let url = NEWS_API_KEY
+    ? `https://newsapi.org/v2/top-headlines?country=us&apiKey=${NEWS_API_KEY}`
+    : "";
 
 
 let prepareHTMLFromData = function(dataArr){
@@ -53,9 +56,15 @@ urlfetched.then(function (response){
 })
 }
 //here we lastly call callApi and pass the url parameter.
-callApi(url);
+if (url) {
+    callApi(url);
+} else {
+    document.getElementById("news-articles").innerHTML =
+        '<div class="not-found">Set NEWS_API_KEY in .env to load headlines.</div>';
+}
 let searchtext = function(keyword){
-    let searchUrl = url + `&q=${keyword}`; 
+    if (!url) return;
+    let searchUrl = url + `&q=${keyword}`;
     // console.log(searchUrl);
     // console.log(keyword);
     callApi(searchUrl);

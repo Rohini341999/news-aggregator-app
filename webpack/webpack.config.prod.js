@@ -1,3 +1,4 @@
+require('dotenv').config();
 const Path = require('path');
 const Webpack = require('webpack');
 const merge = require('webpack-merge');
@@ -15,7 +16,8 @@ module.exports = merge(common, {
   },
   plugins: [
     new Webpack.DefinePlugin({
-      'process.env.NODE_ENV': JSON.stringify('production')
+      'process.env.NODE_ENV': JSON.stringify('production'),
+      'process.env.NEWS_API_KEY': JSON.stringify(process.env.NEWS_API_KEY || '')
     }),
     new Webpack.optimize.ModuleConcatenationPlugin(),
     new MiniCssExtractPlugin({

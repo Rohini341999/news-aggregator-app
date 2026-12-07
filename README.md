@@ -28,18 +28,17 @@ as a responsive article list. Built on a lightweight Webpack starter with Babel 
 
 ```bash
 npm install
-npm start          # dev server
-npm run build      # production build
+cp .env.example .env   # add your NewsAPI key
+npm start              # dev server
+npm run build          # production build
 ```
 
-The API key and URL are defined at the top of `src/scripts/index.js`:
+The key is injected at build time from `NEWS_API_KEY`; `webpack.config.dev.js` and
+`webpack.config.prod.js` load `.env` via `dotenv` and pass the value through
+`DefinePlugin`. No key is stored in the source.
 
-```js
-let url = "https://newsapi.org/v2/top-headlines?country=us&apiKey=...";
-```
-
-**Replace this key with your own** and keep it out of version control. The committed key
-should be treated as compromised and revoked in the NewsAPI dashboard.
+**The key that was previously committed must be treated as compromised** — revoke it in
+the NewsAPI dashboard and generate a new one.
 
 ## Project structure
 
@@ -49,8 +48,7 @@ should be treated as compromised and revoked in the NewsAPI dashboard.
 │   ├── index.html
 │   ├── scripts/index.js
 │   └── styles/
-├── webpack/
-│   ├── webpack.common.js
+├── webpack/│   ├── webpack.common.js
 │   ├── webpack.config.dev.js
 │   └── webpack.config.prod.js
 └── package.json
